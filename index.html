@@ -1933,6 +1933,12 @@ onAuthStateChanged(auth, (user) => {
 });
 
 </script>
+<script>
+window.addEventListener("error", function(e) {
+  const msg = document.getElementById("loginMessage");
+  if (msg) msg.innerText = "Error: " + e.message;
+});
+</script>
 
 </body>
 </html>
