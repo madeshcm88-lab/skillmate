@@ -1886,6 +1886,7 @@ font-family:Arial;">
     <p id="loginMessage"></p>
   </div>
 </div>
+
 <script type="module">
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -1893,8 +1894,10 @@ import { initializeApp } from
 import {
   getAuth,
   GoogleAuthProvider,
-  signInWithRedirect,
-  onAuthStateChanged
+  signInWithPopup,
+  onAuthStateChanged,
+  setPersistence,
+  browserLocalPersistence
 } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
@@ -1911,33 +1914,32 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
-document.getElementById("googleLogin")
-.addEventListener("click", async () => {
-  document.getElementById("loginMessage")
-  .innerText = "Opening Google Login...";
+const loginScreen = document.getElementById("loginScreen");
+const loginMessage = document.getElementById("loginMessage");
+const googleLogin = document.getElementById("googleLogin");
+
+googleLogin.addEventListener("click", async () => {
+  loginMessage.innerText = "Opening Google Login...";
 
   try {
-    await signInWithRedirect(auth, provider);
+    await setPersistence(auth, browserLocalPersistence);
+    await signInWithPopup(auth, provider);
   } catch (error) {
-    document.getElementById("loginMessage")
-    .innerText = error.message;
+    loginMessage.innerText =
+      error.code + ": " + error.message;
   }
 });
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
-    document.getElementById("loginScreen").style.display = "none";
+    loginScreen.style.display = "none";
   } else {
-    document.getElementById("loginScreen").style.display = "flex";
+    loginScreen.style.display = "flex";
   }
 });
-
 </script>
-<script>
-window.addEventListener("error", function(e) {
-  const msg = document.getElementById("loginMessage");
-  if (msg) msg.innerText = "Error: " + e.message;
-});
+
+
 </script>
 
 </body>
