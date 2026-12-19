@@ -1860,5 +1860,79 @@ if (savedName) {
   document.getElementById("studentName").value = savedName;
 }
 </script>
+
+<!-- SkillMate Google Login -->
+<div id="loginScreen" style="
+position:fixed; inset:0; z-index:99999;
+background:#f4f7ff; display:flex;
+align-items:center; justify-content:center;
+font-family:Arial;">
+
+  <div style="background:white; padding:30px;
+  border-radius:20px; text-align:center;
+  width:85%; max-width:350px;">
+
+    <h1 style="color:#2875df;">SkillMate 📚</h1>
+    <p>Learn • Practice • Grow</p>
+
+    <button id="googleLogin" style="
+    padding:14px; width:100%;
+    background:#2875df; color:white;
+    border:0; border-radius:10px;
+    font-size:16px;">
+      Continue with Google
+    </button>
+
+    <p id="loginMessage"></p>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithRedirect,
+  onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBBG8Vr5DK52sYYlOQNvOL1h2mZVK2ZJPw",
+  authDomain: "skillmate-f05a3.firebaseapp.com",
+  projectId: "skillmate-f05a3",
+  storageBucket: "skillmate-f05a3.firebasestorage.app",
+  messagingSenderId: "604986779770",
+  appId: "1:604986779770:web:4e89183c692fdedafbb3c3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+document.getElementById("googleLogin")
+.addEventListener("click", async () => {
+  document.getElementById("loginMessage")
+  .innerText = "Opening Google Login...";
+
+  try {
+    await signInWithRedirect(auth, provider);
+  } catch (error) {
+    document.getElementById("loginMessage")
+    .innerText = error.message;
+  }
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById("loginScreen").style.display = "none";
+  } else {
+    document.getElementById("loginScreen").style.display = "flex";
+  }
+});
+</script>
+
 </body>
 </html>
